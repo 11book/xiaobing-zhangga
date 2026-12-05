@@ -147,6 +147,13 @@ const SRC = {
   village: 'assets/cartoon/bg-village.jpg'
 };
 const IMG = {};
+let ready = 0;
+Object.keys(SRC).forEach(function(k){
+  const im = new Image();
+  im.onload = function(){ IMG[k] = im; ready++; };
+  im.onerror = function(){ ready++; };
+  im.src = SRC[k];
+});
 
 /* ================= 画布 ================= */
 const canvas = document.getElementById('c');
@@ -178,17 +185,19 @@ const SHOTS = [
   /* 0 封面 */
   { bg:'lake', cap:'', sec:5,
     actors:[ {img:'boat', w:300, x:1270, y:716, bob:'slow'},
-              {img:'stand', w:165, x:1270, y:706, bob:'slow'} ] },
+              {img:'stand', w:165, x:1204, y:671, bob:'slow'} ] },
 
   /* 1 大家好 */
   { bg:'lake', cap:'亲爱的老师、小朋友们，大家好！', sec:5,
-    actors:[ {img:'boat', w:380, x:1080, y:730, bob:'slow', kf:[{t:0,x:1140},{t:1,x:980}]},
-              {img:'stand', w:215, x:1080, y:716, bob:'slow', kf:[{t:0,x:1140},{t:1,x:980}]} ] },
+    actors:[ {img:'boat', w:380, x:1080, y:730, bob:'slow', kf:[{t:0,x:1140,w:430},{t:1,x:980,w:490}]},
+              {img:'stand', w:215, x:1045, y:665, bob:'slow',
+               kf:[{t:0,x:1045,y:665,w:215},{t:1,x:872,y:657,w:235}]} ] },
 
   /* 2 我是乐小侠 */
   { bg:'lake', cap:'我是大一班的<em>乐小侠</em>。', sec:4.5,
     actors:[ {img:'boat', w:470, x:830, y:746, bob:'slow', kf:[{t:0,x:900,w:430},{t:1,x:790,w:490}]},
-              {img:'stand', w:265, x:830, y:726, bob:'slow', kf:[{t:0,x:900},{t:1,x:790}]} ] },
+              {img:'stand', w:265, x:805, y:681, bob:'slow',
+               kf:[{t:0,x:805,y:681,w:265},{t:1,x:682,y:673,w:290}]} ] },
 
   /* 3 故事名 */
   { bg:'village', cap:'', sec:4,
@@ -211,33 +220,34 @@ const SHOTS = [
 
   /* 6 藏信出发 */
   { bg:'lake', cap:'张嘎把信藏进怀里，<em>划着小船</em>出发了。', sec:5.5,
-    actors:[ {img:'boat', w:430, x:760, y:748, bob:'slow'},
-              {img:'run', w:230, x:120, y:770, bob:'fast', kf:[{t:0,x:120},{t:.45,x:660},{t:.55,x:700}]},
-              {img:'run', w:230, x:700, y:770, alpha:1, alphaKf:[{t:0,a:1},{t:.5,a:1},{t:.6,a:0}]},
-              {img:'stand', w:240, x:700, y:722, alpha:0, alphaKf:[{t:0,a:0},{t:.5,a:0},{t:.62,a:1}]} ] },
+    actors:[ {img:'boat', w:470, x:790, y:750, bob:'slow'},
+              {img:'run', w:230, x:120, y:780, bob:'fast',
+               kf:[{t:0,x:120,y:780},{t:.45,x:600,y:760},{t:.55,x:657,y:694}]},
+              {img:'run', w:230, x:657, y:694, alpha:1, alphaKf:[{t:0,a:1},{t:.5,a:1},{t:.6,a:0}]},
+              {img:'stand', w:235, x:657, y:680, alpha:0, alphaKf:[{t:0,a:0},{t:.5,a:0},{t:.62,a:1}]} ] },
 
   /* 7 穿过芦苇荡 */
   { bg:'reed', cap:'他穿过密密的<em>芦苇荡</em>，一直往前划。', sec:5.5,
-    actors:[ {img:'boat', w:200, x:790, y:618, bob:'slow',
+    actors:[ {img:'boat', w:200, x:800, y:614, bob:'slow',
               kf:[{t:0,x:800,y:614,w:190},{t:.7,x:750,y:702,w:400},{t:1,x:710,y:708,w:460}]},
-              {img:'stand', w:100, x:790, y:608, bob:'slow',
-              kf:[{t:0,x:800,y:604,w:100},{t:.7,x:750,y:690,w:215},{t:1,x:710,y:696,w:245}]} ] },
+              {img:'stand', w:100, x:758, y:585, bob:'slow',
+              kf:[{t:0,x:758,y:585,w:90},{t:.7,x:662,y:633,w:180},{t:1,x:609,y:639,w:195}]} ] },
 
   /* 8 遇岗哨 */
   { bg:'reed', cap:'前面有敌人的<em>岗哨</em>，可他一点也不怕。', sec:5.5,
     actors:[ {img:'boat', w:450, x:720, y:708, bob:'slow',
               kf:[{t:0,x:720,w:450},{t:1,x:430,w:420}]},
-              {img:'stand', w:240, x:720, y:696, bob:'slow',
-              kf:[{t:0,x:720},{t:1,x:430}]} ],
+              {img:'stand', w:190, x:621, y:641, bob:'slow',
+              kf:[{t:0,x:621},{t:1,x:331}]} ],
     watchtower:1 },
 
   /* 9 送到 */
   { bg:'village', cap:'终于，他把信送到了<em>八路军叔叔</em>手里。', sec:6,
-    actors:[ {img:'soldier', w:310, x:1210, y:790, bob:'slow'},
-              {img:'run', w:245, x:-80, y:790, bob:'fast', kf:[{t:0,x:-100},{t:.55,x:880},{t:.68,x:900}]},
-              {img:'run', w:245, x:900, y:790, alpha:1, alphaKf:[{t:0,a:1},{t:.68,a:1},{t:.78,a:0}]},
-              {img:'give', w:245, x:900, y:790, alpha:0, alphaKf:[{t:0,a:0},{t:.68,a:0},{t:.8,a:1}]} ],
-    letter:{ x0:862, y0:672, x1:1128, y1:678, t0:.5, t1:.78 } },
+    actors:[ {img:'soldier', w:310, x:1215, y:790, bob:'slow'},
+              {img:'run', w:245, x:-80, y:790, bob:'fast', kf:[{t:0,x:-100},{t:.55,x:980},{t:.68,x:1000}]},
+              {img:'run', w:245, x:1000, y:790, alpha:1, alphaKf:[{t:0,a:1},{t:.68,a:1},{t:.78,a:0}]},
+              {img:'stand', w:245, x:1000, y:790, alpha:0, alphaKf:[{t:0,a:0},{t:.68,a:0},{t:.8,a:1}]} ],
+    letter:{ x0:980, y0:676, x1:1136, y1:664, t0:.5, t1:.78, hold:true } },
 
   /* 10 好榜样 */
   { bg:'village', cap:'张嘎机智又勇敢，是我们学习的<em>好榜样</em>！', sec:6,
@@ -248,7 +258,7 @@ const SHOTS = [
   /* 11 谢谢 */
   { bg:'lake', cap:'谢谢大家！我的播报完毕。', sec:6,
     actors:[ {img:'boat', w:290, x:1440, y:718, bob:'slow', kf:[{t:0,x:1400},{t:1,x:1490}]},
-              {img:'stand', w:160, x:1440, y:708, bob:'slow', kf:[{t:0,x:1400},{t:1,x:1490}]} ] }
+              {img:'stand', w:160, x:1376, y:675, bob:'slow', kf:[{t:0,x:1336},{t:1,x:1426}]} ] }
 ];
 
 /* ================= 关键帧求值 ================= */
@@ -414,6 +424,8 @@ function drawFlag(t, prog){
 /* ================= 播放状态 ================= */
 const state = { i: 0, p: 0, flash: 0 };
 let shotStart = performance.now();
+const FREEZE = parseFloat((/pp=([\d.]+)/.exec(location.search) || [])[1]);
+const FROZEN = !isNaN(FREEZE);
 
 function goShot(n, instant){
   if (n < 0 || n > SHOTS.length - 1) return;
@@ -432,7 +444,7 @@ function frame(now){
   const t = now / 1000;
   const shot = SHOTS[state.i];
 
-  state.p = Math.min(1, (now - shotStart) / (shot.sec * 1000));
+  state.p = FROZEN ? FREEZE : Math.min(1, (now - shotStart) / (shot.sec * 1000));
 
   ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
   ctx.clearRect(0, 0, DW, DH);
@@ -465,7 +477,9 @@ function frame(now){
       const e = easeInOut(k);
       const x = lerp(L.x0, L.x1, e);
       const y = lerp(L.y0, L.y1, e) - Math.sin(k * Math.PI) * 52;
-      const al = state.p > L.t1 ? Math.max(0, 1 - (state.p - L.t1) / .07) : Math.min(1, .3 + k / .12);
+      const al = L.hold
+        ? (state.p > L.t1 ? 1 : Math.min(1, .3 + k / .12))
+        : (state.p > L.t1 ? Math.max(0, 1 - (state.p - L.t1) / .07) : Math.min(1, .3 + k / .12));
       drawLetter(x, y, 1, Math.sin(k * Math.PI * 2) * .28, clamp(al, 0, 1));
     }
   }
